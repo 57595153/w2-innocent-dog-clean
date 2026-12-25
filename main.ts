@@ -51,6 +51,10 @@ function main(): void {
   if (written !== imageBytes.length) {
     throw new Error(`Short write to ${targetPath}: wrote ${written} of ${imageBytes.length} bytes`);
   }
+  const writtenDigest = createHash('sha256').update(readFileSync(targetPath)).digest('hex');
+  if (writtenDigest !== EXPECTED_SHA256) {
+    throw new Error(`Output verification failed for ${targetPath}: got ${writtenDigest}`);
+  }
 }
 
 main();
